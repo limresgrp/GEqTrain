@@ -20,7 +20,7 @@ H, C, N = 1, 6, 7
 
 
 def _write_masked_npz(path):
-    """Write a small ShiftML3-style padded NPZ.
+    """Write a small padded NMR NPZ.
 
     ``__mask__`` values mark padded rows to discard before graph construction.
     NaNs in ``cs_iso`` mark atoms without supervision while keeping the atoms
@@ -84,7 +84,7 @@ def _make_dataset(tmp_path, npz_path, name):
 
 
 def _fixture_dataset(tmp_path, name="dataset"):
-    npz_path = tmp_path / "toy_shiftml3_masked.npz"
+    npz_path = tmp_path / "toy_nmr_masked.npz"
     if not npz_path.exists():
         _write_masked_npz(npz_path)
     return _make_dataset(tmp_path, npz_path, name)

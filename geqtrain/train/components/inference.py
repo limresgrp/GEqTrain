@@ -208,6 +208,11 @@ def run_inference(
     Runs inference for a single batch, extracting options from the config object.
     """
     chunking = config.get('chunking', False)
+    if chunking and any(getattr(module, "requires_full_graph", False) for module in model.modules()):
+        raise ValueError(
+            "This model contains multi-hop message passing. Center-only chunking drops "
+            "intermediate neighbor environments; set chunking=false until multi-hop halos are supported."
+        )
     batch_max_atoms = config.get('batch_max_atoms', 1000)
     chunk_ignore_keys = config.get('chunk_ignore_keys', [])
     dropout_edges = config.get('dropout_edges', 0.0)

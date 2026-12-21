@@ -3,7 +3,7 @@ dataset_num_workers: 1
 
 train_dataset_list:
   - dataset: npz
-    dataset_input: /home/angiod@usi.ch/GEqTrain/tutorial/chemical_shift_prediction/train.npz
+    dataset_input: tutorial/nmr/train.npz
     key_mapping:
       pos: pos
       pos__mask__: pos__mask__
@@ -23,7 +23,7 @@ train_dataset_list:
 
 validation_dataset_list:
   - dataset: npz
-    dataset_input: /home/angiod@usi.ch/GEqTrain/tutorial/chemical_shift_prediction/valid.npz
+    dataset_input: tutorial/nmr/valid.npz
     key_mapping:
       pos: pos
       pos__mask__: pos__mask__
@@ -43,7 +43,7 @@ validation_dataset_list:
 
 test_dataset_list:
   - dataset: npz
-    dataset_input: /home/angiod@usi.ch/GEqTrain/tutorial/chemical_shift_prediction/test.npz
+    dataset_input: tutorial/nmr/test.npz
     key_mapping:
       pos: pos
       pos__mask__: pos__mask__

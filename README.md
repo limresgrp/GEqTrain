@@ -1,5 +1,11 @@
 # GEqTrain
 
+For the paper's scalar/tensor NMR results, see the
+[NMR shielding tutorial](tutorial/nmr/README.md).
+It includes portable configurations, checkpoint provenance and single-model or
+equal-weight committee evaluation. For the separate generic non-local extension,
+see [explicit message passing and equivariant attention](tutorial/message_passing.md).
+
 GEqTrain is a configuration-driven framework for building, training, evaluating,
 and deploying E(3)-equivariant graph neural networks with PyTorch and e3nn.
 
@@ -146,73 +152,10 @@ radial/angular feature masking with ordinary readout heads, losses and metrics.
 
 ## NMR Tutorial
 
-The repository includes a self-contained chemical-shift tutorial under
-`tutorial/chemical_shift_prediction`.
-
-It demonstrates scalar and tensorial NMR shielding prediction on data derived
-from the ShiftML3 molecular-solid dataset. The original dataset and benchmark
-are from the ShiftML3 work; see the ShiftML3 repository and paper for dataset
-provenance, licensing, and benchmark definitions:
-
-```text
-https://github.com/lab-cosmo/shiftml
-```
-
-Tutorial files:
-
-- `tutorial/chemical_shift_prediction/train.xyz`
-- `tutorial/chemical_shift_prediction/valid.xyz`
-- `tutorial/chemical_shift_prediction/test.xyz`
-- `tutorial/chemical_shift_prediction/build_dataset.py`
-- `tutorial/chemical_shift_prediction/cartesian_to_spherical.py`
-
-The XYZ files contain the tutorial split. They are large enough that Git LFS is
-recommended if they are stored on GitHub.
-
-Build packed NPZ files:
-
-```bash
-python tutorial/chemical_shift_prediction/build_dataset.py \
-  --inputs tutorial/chemical_shift_prediction/train.xyz \
-  --outputs tutorial/chemical_shift_prediction/train.npz
-
-python tutorial/chemical_shift_prediction/build_dataset.py \
-  --inputs tutorial/chemical_shift_prediction/valid.xyz \
-  --outputs tutorial/chemical_shift_prediction/valid.npz
-
-python tutorial/chemical_shift_prediction/build_dataset.py \
-  --inputs tutorial/chemical_shift_prediction/test.xyz \
-  --outputs tutorial/chemical_shift_prediction/test.npz
-```
-
-For faster conversion, add `--workers N`.
-
-The dataset builder reads extended XYZ files, extracts atomic numbers and
-periodic-table row/column attributes, stores isotropic shielding targets, and
-converts Cartesian shielding tensors to irreducible spherical components using
-e3nn's canonical rank-2 tensor basis.
-
-Run the scalar-plus-tensor tutorial experiment:
-
-```bash
-geqtrain-train config/experiment/nmr.yaml -d cuda:0
-```
-
-Relevant configs:
-
-- `config/experiment/nmr.yaml`
-- `config/data/nmr.yaml`
-- `config/model/nmr.yaml`
-- `config/train/nmr.yaml`
-
-The tutorial config predicts:
-
-- `cs_iso` as `1x0e`
-- `cs_tensor` as `1x1o + 1x2e`
-
-Metrics are reported in physical units by applying the inverse of the
-training-fitted normalization parameters. Tensor metrics are also broken down by
-irreducible order when the target irreps are known.
+See [the NMR shielding tutorial](tutorial/nmr/README.md) for dataset preparation,
+training, portable configs, and single-model or committee evaluation. Dataset
+provenance and licensing are documented there. The audited paper workflow and
+its experiment runner are kept separate from the generic Hydra CLI examples.
 
 ## HPC Notes
 

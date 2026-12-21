@@ -1,0 +1,10 @@
+{
+  "member": "token_no_warmup",
+  "structures": 4,
+  "physical_prediction_max_abs_error_ppm": {
+    "cs_iso": 9.1552734375e-05,
+    "cs_l2": 9.1552734375e-05
+  },
+  "state_dict_loading": "strict",
+  "status": "passed"
+}

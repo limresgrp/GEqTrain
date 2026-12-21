@@ -157,6 +157,7 @@ class InteractionModule(GraphModuleMixin, torch.nn.Module):
         node_state_residual_update_max: Optional[float] = None,
         conditioning_fields: Optional[List[str]] = None,
         irreps_in = None,
+        equivariant_hidden_irreps: Optional[str] = None,
     ):
         super().__init__()
         self.num_layers             = num_layers
@@ -252,7 +253,14 @@ class InteractionModule(GraphModuleMixin, torch.nn.Module):
         self.register_buffer('eq_concat_permutation', permutation)
 
         # The equivariant latent will have these irreps
-        equiv_latent_irreps = o3.Irreps([(eq_latent_multiplicity, ir) for _, ir in initial_equiv_latent_irreps])
+        hidden_types = initial_equiv_latent_irreps
+        if equivariant_hidden_irreps is not None:
+            hidden_types = o3.Irreps(equivariant_hidden_irreps)
+            if any(ir.l == 0 and ir.p == -1 for _, ir in hidden_types):
+                raise ValueError("Hidden pseudoscalars require parity-aware scalar nonlinearities.")
+            if len(set(ir for _, ir in hidden_types)) != len(hidden_types):
+                raise ValueError("equivariant_hidden_irreps must list each irrep type once.")
+        equiv_latent_irreps = o3.Irreps([(eq_latent_multiplicity, ir) for _, ir in hidden_types])
 
         # 2. Build list of dimensions for initial scalar features
         initial_scalar_latent_dim = self.edge_radial_emb_field_irreps.dim
@@ -262,7 +270,7 @@ class InteractionModule(GraphModuleMixin, torch.nn.Module):
         # Determine the final output irreps for the entire module
         default_out_irreps = o3.Irreps([
             (latent_dim, ir) if ir.l == 0 else (eq_latent_multiplicity, ir)
-            for _, ir in initial_equiv_latent_irreps]
+            for _, ir in hidden_types]
         )
         final_out_irreps = process_out_irreps(
             out_irreps=out_irreps,

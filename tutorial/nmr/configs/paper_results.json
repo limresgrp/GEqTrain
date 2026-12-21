@@ -1,0 +1,266 @@
+{
+  "full": {
+    "symmetric_seed42": {
+      "H": {
+        "centers": 47706,
+        "cs_iso_rmse_ppm": 0.5310272806671898,
+        "cs_l2_rmse_ppm": 0.8523921767247277,
+        "symmetric_cartesian_rmse_ppm": 0.7054417012362928
+      },
+      "C": {
+        "centers": 43435,
+        "cs_iso_rmse_ppm": 4.274730708761927,
+        "cs_l2_rmse_ppm": 5.894081204808876,
+        "symmetric_cartesian_rmse_ppm": 5.03896957990804
+      },
+      "N": {
+        "centers": 4635,
+        "cs_iso_rmse_ppm": 15.035763975393786,
+        "cs_l2_rmse_ppm": 16.64784343310447,
+        "symmetric_cartesian_rmse_ppm": 15.143667581843147
+      },
+      "O": {
+        "centers": 8058,
+        "cs_iso_rmse_ppm": 19.829655116364417,
+        "cs_l2_rmse_ppm": 21.795430250252824,
+        "symmetric_cartesian_rmse_ppm": 19.87418619284039
+      }
+    },
+    "symmetric_seed43": {
+      "H": {
+        "centers": 47706,
+        "cs_iso_rmse_ppm": 0.48627024066269237,
+        "cs_l2_rmse_ppm": 0.7980181353165865,
+        "symmetric_cartesian_rmse_ppm": 0.6577352461535549
+      },
+      "C": {
+        "centers": 43435,
+        "cs_iso_rmse_ppm": 3.917985537228432,
+        "cs_l2_rmse_ppm": 5.607818436845092,
+        "symmetric_cartesian_rmse_ppm": 4.752659681728468
+      },
+      "N": {
+        "centers": 4635,
+        "cs_iso_rmse_ppm": 14.454566504081882,
+        "cs_l2_rmse_ppm": 16.293136859480416,
+        "symmetric_cartesian_rmse_ppm": 14.735199697733863
+      },
+      "O": {
+        "centers": 8058,
+        "cs_iso_rmse_ppm": 17.597634469684756,
+        "cs_l2_rmse_ppm": 20.70028185031564,
+        "symmetric_cartesian_rmse_ppm": 18.473820812717957
+      }
+    },
+    "token_no_warmup": {
+      "H": {
+        "centers": 47706,
+        "cs_iso_rmse_ppm": 0.4813006299853741,
+        "cs_l2_rmse_ppm": 0.8044555900212133,
+        "symmetric_cartesian_rmse_ppm": 0.660865996876371
+      },
+      "C": {
+        "centers": 43435,
+        "cs_iso_rmse_ppm": 3.722833540290845,
+        "cs_l2_rmse_ppm": 5.518048124715258,
+        "symmetric_cartesian_rmse_ppm": 4.640674529667137
+      },
+      "N": {
+        "centers": 4635,
+        "cs_iso_rmse_ppm": 12.996107416990299,
+        "cs_l2_rmse_ppm": 16.239359786361415,
+        "symmetric_cartesian_rmse_ppm": 14.241100250603822
+      },
+      "O": {
+        "centers": 8058,
+        "cs_iso_rmse_ppm": 16.69892937302442,
+        "cs_l2_rmse_ppm": 19.546630181139903,
+        "symmetric_cartesian_rmse_ppm": 17.470344484854618
+      }
+    },
+    "token_warmup1000": {
+      "H": {
+        "centers": 47706,
+        "cs_iso_rmse_ppm": 0.47724444967487695,
+        "cs_l2_rmse_ppm": 0.810023483474175,
+        "symmetric_cartesian_rmse_ppm": 0.6636579553685414
+      },
+      "C": {
+        "centers": 43435,
+        "cs_iso_rmse_ppm": 4.221062633097166,
+        "cs_l2_rmse_ppm": 5.896439802448182,
+        "symmetric_cartesian_rmse_ppm": 5.02540343193767
+      },
+      "N": {
+        "centers": 4635,
+        "cs_iso_rmse_ppm": 13.543674262199612,
+        "cs_l2_rmse_ppm": 16.483589490522085,
+        "symmetric_cartesian_rmse_ppm": 14.563412750952045
+      },
+      "O": {
+        "centers": 8058,
+        "cs_iso_rmse_ppm": 18.651869323716834,
+        "cs_l2_rmse_ppm": 21.64863252308377,
+        "symmetric_cartesian_rmse_ppm": 19.39929285288699
+      }
+    },
+    "four_member_committee": {
+      "H": {
+        "centers": 47706,
+        "cs_iso_rmse_ppm": 0.4218341337402505,
+        "cs_l2_rmse_ppm": 0.7044212927318384,
+        "symmetric_cartesian_rmse_ppm": 0.5787802149840768
+      },
+      "C": {
+        "centers": 43435,
+        "cs_iso_rmse_ppm": 3.404167235418933,
+        "cs_l2_rmse_ppm": 4.734268628918752,
+        "symmetric_cartesian_rmse_ppm": 4.03913574733578
+      },
+      "N": {
+        "centers": 4635,
+        "cs_iso_rmse_ppm": 12.592799515645309,
+        "cs_l2_rmse_ppm": 14.300786818243974,
+        "symmetric_cartesian_rmse_ppm": 12.902619425383351
+      },
+      "O": {
+        "centers": 8058,
+        "cs_iso_rmse_ppm": 15.983921787886041,
+        "cs_l2_rmse_ppm": 17.932311855837387,
+        "symmetric_cartesian_rmse_ppm": 16.242250323514547
+      }
+    }
+  },
+  "relaxed": {
+    "symmetric_seed42": {
+      "H": {
+        "centers": 7536,
+        "cs_iso_rmse_ppm": 0.484132710763647,
+        "cs_l2_rmse_ppm": 0.8089298768418208,
+        "symmetric_cartesian_rmse_ppm": 0.664579323206873
+      },
+      "C": {
+        "centers": 6546,
+        "cs_iso_rmse_ppm": 3.6079170108964553,
+        "cs_l2_rmse_ppm": 4.913328632132997,
+        "symmetric_cartesian_rmse_ppm": 4.213143240842406
+      },
+      "N": {
+        "centers": 665,
+        "cs_iso_rmse_ppm": 11.017215559661116,
+        "cs_l2_rmse_ppm": 12.836039532684723,
+        "symmetric_cartesian_rmse_ppm": 11.488915651326515
+      },
+      "O": {
+        "centers": 1311,
+        "cs_iso_rmse_ppm": 15.90978331961689,
+        "cs_l2_rmse_ppm": 18.178327112311013,
+        "symmetric_cartesian_rmse_ppm": 16.369420851978244
+      }
+    },
+    "symmetric_seed43": {
+      "H": {
+        "centers": 7536,
+        "cs_iso_rmse_ppm": 0.44973523159475726,
+        "cs_l2_rmse_ppm": 0.758924498255888,
+        "symmetric_cartesian_rmse_ppm": 0.6224161912429076
+      },
+      "C": {
+        "centers": 6546,
+        "cs_iso_rmse_ppm": 3.3683445432770833,
+        "cs_l2_rmse_ppm": 4.845678794164325,
+        "symmetric_cartesian_rmse_ppm": 4.102035361300229
+      },
+      "N": {
+        "centers": 665,
+        "cs_iso_rmse_ppm": 9.134235057987038,
+        "cs_l2_rmse_ppm": 11.18611659602384,
+        "symmetric_cartesian_rmse_ppm": 9.865477156163562
+      },
+      "O": {
+        "centers": 1311,
+        "cs_iso_rmse_ppm": 14.415341281867764,
+        "cs_l2_rmse_ppm": 17.978629916703152,
+        "symmetric_cartesian_rmse_ppm": 15.774669626456227
+      }
+    },
+    "token_no_warmup": {
+      "H": {
+        "centers": 7536,
+        "cs_iso_rmse_ppm": 0.44235889921174854,
+        "cs_l2_rmse_ppm": 0.7627878344322031,
+        "symmetric_cartesian_rmse_ppm": 0.6232772272226602
+      },
+      "C": {
+        "centers": 6546,
+        "cs_iso_rmse_ppm": 3.1577838804841187,
+        "cs_l2_rmse_ppm": 4.72173966904852,
+        "symmetric_cartesian_rmse_ppm": 3.9635691287221047
+      },
+      "N": {
+        "centers": 665,
+        "cs_iso_rmse_ppm": 9.360043209888177,
+        "cs_l2_rmse_ppm": 11.165382480686812,
+        "symmetric_cartesian_rmse_ppm": 9.922813431877241
+      },
+      "O": {
+        "centers": 1311,
+        "cs_iso_rmse_ppm": 13.77330607111762,
+        "cs_l2_rmse_ppm": 16.755574011582056,
+        "symmetric_cartesian_rmse_ppm": 14.805622591701724
+      }
+    },
+    "token_warmup1000": {
+      "H": {
+        "centers": 7536,
+        "cs_iso_rmse_ppm": 0.44049434332420967,
+        "cs_l2_rmse_ppm": 0.7695825583307407,
+        "symmetric_cartesian_rmse_ppm": 0.6274633500131668
+      },
+      "C": {
+        "centers": 6546,
+        "cs_iso_rmse_ppm": 3.609720102662325,
+        "cs_l2_rmse_ppm": 5.061617367404377,
+        "symmetric_cartesian_rmse_ppm": 4.310066852633442
+      },
+      "N": {
+        "centers": 665,
+        "cs_iso_rmse_ppm": 10.186816814372209,
+        "cs_l2_rmse_ppm": 12.113429337582607,
+        "symmetric_cartesian_rmse_ppm": 10.77543265008246
+      },
+      "O": {
+        "centers": 1311,
+        "cs_iso_rmse_ppm": 14.210782999615118,
+        "cs_l2_rmse_ppm": 18.21392593726209,
+        "symmetric_cartesian_rmse_ppm": 15.862515237683153
+      }
+    },
+    "four_member_committee": {
+      "H": {
+        "centers": 7536,
+        "cs_iso_rmse_ppm": 0.39288465853407173,
+        "cs_l2_rmse_ppm": 0.6772488457848624,
+        "symmetric_cartesian_rmse_ppm": 0.5534141508843008
+      },
+      "C": {
+        "centers": 6546,
+        "cs_iso_rmse_ppm": 2.866649004883097,
+        "cs_l2_rmse_ppm": 4.016429988938754,
+        "symmetric_cartesian_rmse_ppm": 3.4207142995598825
+      },
+      "N": {
+        "centers": 665,
+        "cs_iso_rmse_ppm": 8.388297327747777,
+        "cs_l2_rmse_ppm": 9.895913158783843,
+        "symmetric_cartesian_rmse_ppm": 8.823806608480625
+      },
+      "O": {
+        "centers": 1311,
+        "cs_iso_rmse_ppm": 12.539015641476395,
+        "cs_l2_rmse_ppm": 15.227341576148289,
+        "symmetric_cartesian_rmse_ppm": 13.462046914598108
+      }
+    }
+  }
+}

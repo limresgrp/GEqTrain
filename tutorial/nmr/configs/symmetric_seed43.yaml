@@ -1,0 +1,25 @@
+data: tutorial/nmr/cache
+seed: 43
+cutoff: 5.0
+width: 128
+eq_width: 12
+layers: 2
+attention: true
+context: true
+parity: o3_full
+angular_ls:
+- 0
+- 1
+- 2
+fields:
+- cs_iso
+- cs_l2
+loss: mse
+lr: 0.0003
+weight_decay: 1.0e-05
+batch_size: 4
+epochs: 300
+lr_patience: 12
+early_stop: 45
+cpu_threads: 1
+output: tutorial/nmr/runs/symmetric_seed43
