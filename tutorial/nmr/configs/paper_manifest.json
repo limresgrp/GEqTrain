@@ -1,0 +1,41 @@
+{
+  "members": {
+    "symmetric_seed42": {
+      "checkpoint_sha256": "8ecec9e714496a3a42d71823644daf95d949398b7115040b2fa677f78765e342",
+      "best_epoch": 91,
+      "best_validation": 0.017558630398364257
+    },
+    "symmetric_seed43": {
+      "checkpoint_sha256": "e5c7a35eae61692fbce3848a191efdb45bce7ac07e01578da2fe8731fc8e55de",
+      "best_epoch": 159,
+      "best_validation": 0.014963130664348612
+    },
+    "token_no_warmup": {
+      "checkpoint_sha256": "03e280b8f5d3ef272c1664f007c97bc5c955030a4d644d29253c278470c0369c",
+      "best_epoch": 156,
+      "best_validation": 0.014261912898976674
+    },
+    "token_warmup1000": {
+      "checkpoint_sha256": "da7bc9cae1b55ab7e43b6593c166cb10642ef9342109cfad7005d87d5097d9c3",
+      "best_epoch": 118,
+      "best_validation": 0.015499595869180519
+    }
+  },
+  "single_model": "token_no_warmup",
+  "framework_base_revision": "5d642c47873959f0350d2c0a9c62cd4f423196b7",
+  "framework_additions": [
+    "InteractionModule.equivariant_hidden_irreps",
+    "EquivariantEdgeTransformer"
+  ],
+  "fields": [
+    "cs_iso",
+    "cs_l2"
+  ],
+  "weights": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "note": "Experiment settings are inputs to run.py train, not geqtrain-train. Resolved model stacks are for model_from_config/checkpoint inference."
+}

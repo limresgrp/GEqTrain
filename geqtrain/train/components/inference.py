@@ -44,7 +44,7 @@ def get_output_keys(loss_fn: Loss):
     output_keys, per_node_outputs_keys = [], []
     if loss_fn is not None:
         for key in loss_fn.keys:
-            key_clean = loss_fn.remove_suffix(key)
+            key_clean = loss_fn.get_target_key(key) if hasattr(loss_fn, "get_target_key") else loss_fn.remove_suffix(key)
             if key_clean in _NODE_FIELDS.union(_GRAPH_FIELDS).union(_EDGE_FIELDS):
                 output_keys.append(key_clean)
             if key_clean in _NODE_FIELDS:
@@ -208,6 +208,11 @@ def run_inference(
     Runs inference for a single batch, extracting options from the config object.
     """
     chunking = config.get('chunking', False)
+    if chunking and any(getattr(module, "requires_full_graph", False) for module in model.modules()):
+        raise ValueError(
+            "This model contains multi-hop message passing. Center-only chunking drops "
+            "intermediate neighbor environments; set chunking=false until multi-hop halos are supported."
+        )
     batch_max_atoms = config.get('batch_max_atoms', 1000)
     chunk_ignore_keys = config.get('chunk_ignore_keys', [])
     dropout_edges = config.get('dropout_edges', 0.0)
@@ -283,7 +288,7 @@ def run_inference(
         for k in model_to_check.ref_data_keys:
             if k in out:
                 target = out[k]
-                key_clean = k.replace("_target", "")
+                key_clean = k[:-len("_target")] if k.endswith("_target") else k
                 ref_data[key_clean] = target
 
     # For pure inference (no loss function), expose predictions in original units by default.

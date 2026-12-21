@@ -20,7 +20,7 @@ H, C, N = 1, 6, 7
 
 
 def _write_masked_npz(path):
-    """Write a small ShiftML3-style padded NPZ.
+    """Write a small padded NMR NPZ.
 
     ``__mask__`` values mark padded rows to discard before graph construction.
     NaNs in ``cs_iso`` mark atoms without supervision while keeping the atoms
@@ -84,7 +84,7 @@ def _make_dataset(tmp_path, npz_path, name):
 
 
 def _fixture_dataset(tmp_path, name="dataset"):
-    npz_path = tmp_path / "toy_shiftml3_masked.npz"
+    npz_path = tmp_path / "toy_nmr_masked.npz"
     if not npz_path.exists():
         _write_masked_npz(npz_path)
     return _make_dataset(tmp_path, npz_path, name)
@@ -113,6 +113,23 @@ def test_nan_targets_remove_edge_centers_but_keep_neighbors_by_default(tmp_path)
     assert set(center_types.tolist()) == {H, C, N}
     assert (node_types == C).sum() > (center_types == C).sum()
     assert torch.isnan(data["cs_iso"][node_types == C]).any()
+
+
+def test_multiple_target_availability_is_combined_with_logical_or(tmp_path):
+    dataset = _fixture_dataset(tmp_path, "target_union")
+    data = dataset.data
+    data["aux_target"] = torch.full_like(data["cs_iso"], torch.nan)
+    # Supervise one node that has no cs_iso target.
+    missing_cs_node = torch.isnan(data["cs_iso"].view(-1)).nonzero()[0]
+    data["aux_target"][missing_cs_node] = 1.0
+    register_fields(node_fields=["aux_target"])
+
+    filtered = _filter_dataset(dataset, ["cs_iso", "aux_target"])
+
+    assert filtered is not None
+    centers = filtered.data.edge_index[0].unique()
+    assert torch.isfinite(filtered.data["aux_target"][centers]).any()
+    assert torch.isnan(filtered.data["cs_iso"][centers]).any()
 
 
 def test_keep_node_types_and_keep_type_names_prune_nodes_and_empty_frames(tmp_path):
@@ -362,3 +379,62 @@ def test_fixed_node_target_mask_inherits_fixed_status_and_preserves_alignment(tm
         batch["cs_iso"][torch.isfinite(batch["cs_iso"])],
         torch.zeros(4),
     )
+
+
+def test_graph_filter_promotes_and_aligns_fixed_node_fields(tmp_path):
+    register_fields(node_fields=["cs_iso", "atom_role_ids"])
+    npz_path = tmp_path / "fixed_fields_with_pruned_neighbors.npz"
+    np.savez(
+        npz_path,
+        coords=np.array(
+            [
+                [[0.0, 0.0, 0.0], [0.5, 0.0, 0.0], [4.0, 0.0, 0.0]],
+                [[0.0, 0.0, 0.0], [4.0, 0.0, 0.0], [0.5, 0.0, 0.0]],
+            ],
+            dtype=np.float32,
+        ),
+        atom_types=np.array([H, C, N], dtype=np.int64),
+        atom_role_ids=np.array([10, 20, 30], dtype=np.int64),
+        chemical_shifts=np.array([1.0, 2.0, 3.0], dtype=np.float32),
+    )
+    dataset = NpzDataset(
+        root=str(tmp_path / "fixed_fields_with_pruned_neighbors_dataset"),
+        ensemble_index=0,
+        file_name=str(npz_path),
+        key_mapping={
+            "coords": AtomicDataDict.POSITIONS_KEY,
+            "atom_types": AtomicDataDict.NODE_TYPE_KEY,
+            "atom_role_ids": "atom_role_ids",
+            "chemical_shifts": "cs_iso",
+        },
+        extra_fixed_fields={AtomicDataDict.R_MAX_KEY: 1.0},
+        node_attributes={
+            AtomicDataDict.NODE_TYPE_KEY: {"fixed": True, "num_types": 8},
+            "atom_role_ids": {"fixed": True, "num_types": 31},
+            "cs_iso": {"fixed": True, "attribute_type": "numerical"},
+        },
+    )
+
+    keep_center, keep_neigh = _node_types_to_keep_for_edges(
+        {"keep_type_names_for_edge_center": ["H"], "type_names": TYPE_NAMES}
+    )
+    dataset = _filter_dataset(
+        dataset,
+        ["cs_iso"],
+        keep_node_types_for_edge_center=keep_center,
+        keep_node_types_for_edge_neigh=keep_neigh,
+    )
+
+    assert dataset is not None
+    assert AtomicDataDict.NODE_TYPE_KEY not in dataset.fixed_fields
+    assert "atom_role_ids" not in dataset.fixed_fields
+    assert "cs_iso" not in dataset.fixed_fields
+    assert dataset.data.ptr.diff().tolist() == [2, 2]
+
+    first, second = dataset[0], dataset[1]
+    assert first[AtomicDataDict.NODE_TYPE_KEY].view(-1).tolist() == [H, C]
+    assert second[AtomicDataDict.NODE_TYPE_KEY].view(-1).tolist() == [H, N]
+    assert first["atom_role_ids"].view(-1).tolist() == [10, 20]
+    assert second["atom_role_ids"].view(-1).tolist() == [10, 30]
+    assert first["cs_iso"].view(-1).tolist() == [1.0, 2.0]
+    assert second["cs_iso"].view(-1).tolist() == [1.0, 3.0]

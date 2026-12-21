@@ -25,7 +25,13 @@ class Loss:
     """
     A self-contained class that computes the training loss and tracks its statistics.
     """
-    def __init__(self, components: Union[str, List[str], List[dict]]):
+    def __init__(
+        self,
+        components: Union[str, List[str], List[dict]],
+        dataset_mode: str = "single",
+        ensemble_loss_on_aggregate: bool = True,
+        ensemble_aggregation: str = "mean",
+    ):
         self.keys: List[str] = []
         self.coeffs: Dict[str, torch.Tensor] = {}
         self.funcs: Dict[str, torch.nn.Module] = {}
@@ -33,6 +39,8 @@ class Loss:
         self.target_filters: Dict[str, dict] = {}
         self.target_keys: Dict[str, str] = {}
         self.key_pattern = r"\_\d+"
+        self.aggregate_ensemble = dataset_mode == "ensemble" and bool(ensemble_loss_on_aggregate)
+        self.ensemble_aggregation = str(ensemble_aggregation)
 
         self._parse_components_from_yaml(components)
         
@@ -70,9 +78,12 @@ class Loss:
                         ref_key=ref_key,
                         node_type_indices=target_filter.get("node_type_indices"),
                         node_mask_field=target_filter.get("node_mask_field"),
+                        mask_field=target_filter.get("mask_field"),
                         node_level_filter=target_filter.get("node_level_filter", "auto"),
                         ignore_nan=target_filter.get("ignore_nan", False),
                         denormalize=False,
+                        aggregate_ensemble=self.aggregate_ensemble,
+                        ensemble_aggregation=self.ensemble_aggregation,
                     )
                     prepared_pred, prepared_ref = prepared.pred, prepared.ref
 
@@ -141,8 +152,20 @@ class Loss:
                 except Exception:
                     # If not found locally, assume it's a full path to a user's class
                     loss_class = _instantiate_from_path(func)
-            # Instantiate the custom class. We assume a constructor that accepts params.
-            instance = loss_class(**func_params)
+            # Node selection is a framework concern handled by ``prepare_target``;
+            # do not leak those options into custom loss/metric constructors.
+            constructor_params = dict(func_params)
+            for filter_key in (
+                "node_type_indices",
+                "node_type_names",
+                "type_names",
+                "node_mask_field",
+                "node_mask_key",
+                "mask_field",
+                "node_level_filter",
+            ):
+                constructor_params.pop(filter_key, None)
+            instance = loss_class(**constructor_params)
 
         if instance is None:
             raise NotImplementedError(f"Could not instantiate loss/metric function '{func}'")
@@ -156,6 +179,7 @@ class Loss:
         return {
             "node_type_indices": resolve_node_type_indices(params, "loss"),
             "node_mask_field": params.get("node_mask_field", params.get("node_mask_key", None)),
+            "mask_field": params.get("mask_field"),
             "node_level_filter": params.get("node_level_filter", "auto"),
             "ignore_nan": bool(params.get("ignore_nan", False)),
         }

@@ -28,6 +28,10 @@ from ._gradient import EnableGradients, ComputeGradient
 from .mace import MACEModule
 from ._equivariant_scalar_mlp import EquivariantScalarMLP
 from .recycling import RecyclingModule
+from .edge_token_transformer import EquivariantEdgeTransformer
+from .edge_transformer import EquivariantEdgeAttention
+from .message_passing import MessagePassingInteractionModule
+from ._mask import MaskEdgeFeatures
 
 __all__ = [
     GraphModuleMixin,
@@ -69,6 +73,10 @@ __all__ = [
     MACEModule,
     EquivariantScalarMLP,
     RecyclingModule,
+    EquivariantEdgeTransformer,
+    EquivariantEdgeAttention,
+    MessagePassingInteractionModule,
+    MaskEdgeFeatures,
     select_nonlinearity,
     select_nonlinearity_module,
 ]

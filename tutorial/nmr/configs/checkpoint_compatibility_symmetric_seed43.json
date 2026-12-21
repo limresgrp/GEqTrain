@@ -1,0 +1,10 @@
+{
+  "member": "symmetric_seed43",
+  "structures": 4,
+  "physical_prediction_max_abs_error_ppm": {
+    "cs_iso": 0.0001220703125,
+    "cs_l2": 0.0001068115234375
+  },
+  "state_dict_loading": "strict",
+  "status": "passed"
+}
